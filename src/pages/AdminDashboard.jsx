@@ -37,13 +37,12 @@ const HeroEditor = ({ value, set, notify }) => (
       <TextInput label="Nama belakang" value={value.title2} onChange={(v) => set({ title2: v })} help="Tampil dengan warna gradasi." />
     </div>
     <TextInput
-      label="Label kecil di atas nama"
-      value={value.badge}
-      onChange={(v) => set({ badge: v })}
-      placeholder="Fresh Graduate · S1 Akuntansi"
-      help="Kosongkan jika tidak perlu."
+      label="Bidang"
+      value={value.role}
+      onChange={(v) => set({ role: v })}
+      placeholder="Finance · Accounting · Tax"
+      help="Pisahkan dengan titik tengah (·). Setiap bidang tampil sebagai label kecil di bawah nama."
     />
-    <TextInput label="Bidang / peran" value={value.role} onChange={(v) => set({ role: v })} placeholder="Finance · Accounting · Tax" />
     <TextArea
       label="Kalimat pembuka"
       value={value.subtitle}
@@ -51,14 +50,6 @@ const HeroEditor = ({ value, set, notify }) => (
       rows={3}
       maxLength={260}
       help="1–2 kalimat yang menjelaskan siapa kamu."
-    />
-    <StringList
-      label="Poin unggulan (dengan centang hijau)"
-      items={value.highlights || []}
-      onChange={(v) => set({ highlights: v })}
-      placeholder="Contoh: IPK 3.80 / 4.00"
-      addLabel="Tambah poin"
-      help="Paling bagus 2–3 poin singkat."
     />
     <ImageInput label="Foto utama" value={value.image} onChange={(v) => set({ image: v })} notify={notify} aspect="aspect-[4/5]" help="Foto potret (tegak) paling bagus." />
     <FileInput label="File CV (PDF)" value={value.cvUrl || '/cv.pdf'} onChange={(v) => set({ cvUrl: v })} notify={notify} help="Dibuka saat pengunjung klik tombol “Unduh CV”." />
