@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: Check setup.sh
+        run: |
+          bash -n deploy/coolify/setup.sh
+          shellcheck deploy/coolify/setup.sh
+      - name: Build Docker image
+        run: docker build --tag vinola-portfolio:ci .
+      - name: Smoke-test the container
+        run: |
+          docker run -d --name app -p 3001:3001 -e ADMIN_PASSWORD=ci-password vinola-portfolio:ci
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:3001/healthz && break; sleep 1; done
+          curl -fsS http://127.0.0.1:3001/ | grep -q '<div id="root">'
+          curl -fsS http://127.0.0.1:3001/admin | grep -q '<div id="root">'
+          curl -fsS http://127.0.0.1:3001/api/data | grep -q '"hero"'
+          curl -fsS -X POST -H 'content-type: application/json' -d '{"password":"ci-password"}' http://127.0.0.1:3001/api/login | grep -q '"token"'
+          test "$(docker exec app id -u)" != "0"
+          docker rm -f app
+          ! docker run --rm -e ADMIN_PASSWORD= vinola-portfolio:ci
+
+  # Deploys only after tests pass on main. Turn off Coolify's own auto-deploy on push,
+  # otherwise every push is deployed twice (and untested).
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - name: Trigger Coolify deployment
+        env:
+          COOLIFY_DEPLOY_WEBHOOK: ${{ secrets.COOLIFY_DEPLOY_WEBHOOK }}
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+        run: |
+          if [ -z "$COOLIFY_DEPLOY_WEBHOOK" ] || [ -z "$COOLIFY_TOKEN" ]; then
+            echo "::notice::COOLIFY_DEPLOY_WEBHOOK / COOLIFY_TOKEN secrets are not set; skipping deploy."
+            exit 0
+          fi
+          curl --fail-with-body --silent --show-error --max-time 30 --request POST \
+            --header "Authorization: Bearer $COOLIFY_TOKEN" \
+            "$COOLIFY_DEPLOY_WEBHOOK"
