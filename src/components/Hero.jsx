@@ -1,7 +1,7 @@
-import { ArrowRight, Download, Heart, MapPin } from 'lucide-react';
+import { ArrowRight, Download, Heart } from 'lucide-react';
 import Sparkle from './Sparkle';
 
-const Hero = ({ data, education, location }) => {
+const Hero = ({ data }) => {
   if (!data) return null;
   const roles = (data.role || '').split(/[·•|,]/).map((r) => r.trim()).filter(Boolean);
 
@@ -39,7 +39,7 @@ const Hero = ({ data, education, location }) => {
           </div>
         </div>
 
-        {/* Portrait in an arch, with soft blobs and floating notes */}
+        {/* Portrait in an arch, with soft blobs and sparkles */}
         <div className="enter enter-3 relative mx-auto w-full max-w-[22rem] sm:max-w-[25rem]">
           <div className="blob -top-6 -left-10 size-56 bg-brand-200/70" />
           <div className="blob -right-8 bottom-10 size-56 bg-sky-200/70" />
@@ -59,18 +59,6 @@ const Hero = ({ data, education, location }) => {
               />
             </div>
           </div>
-
-          {(education?.degree || location) && (
-            <div className="float-slow absolute -right-3 bottom-[12%] z-20 max-w-[13rem] rounded-2xl border border-sky-100 bg-white/95 px-4 py-3 shadow-lg backdrop-blur sm:-right-10" style={{ animationDelay: '1.5s' }}>
-              {education?.degree && <p className="text-sm font-bold text-slate-900">{education.degree}</p>}
-              {education?.institution && <p className="text-xs font-medium text-slate-500">{education.institution}</p>}
-              {location && (
-                <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-sky-600">
-                  <MapPin size={12} /> {location.split(',')[0]}
-                </p>
-              )}
-            </div>
-          )}
         </div>
       </div>
     </section>

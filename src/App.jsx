@@ -34,7 +34,7 @@ const Portfolio = () => {
       </a>
       <Navbar name={data.hero?.title1} />
       <main id="main">
-        <Hero data={data.hero} education={data.education} location={data.contact?.location} />
+        <Hero data={data.hero} />
         <About data={data.about} />
         <Focus data={data.focus ?? DEFAULT_FOCUS} />
         <Education data={data.education} />
