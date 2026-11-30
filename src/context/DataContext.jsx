@@ -1,38 +1,33 @@
-import React, { createContext, useState, useEffect, useContext } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import bundledData from '../../data.json';
+import { DataContext } from './useData';
 
-const DataContext = createContext();
-
-export const useData = () => useContext(DataContext);
-
+// The site renders immediately from the data.json bundled at build time, then switches to the
+// latest data from the API (which the CMS edits). If the API is down, visitors still see the site.
 export const DataProvider = ({ children }) => {
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState(bundledData);
+  const [source, setSource] = useState('bundle');
   const [error, setError] = useState(null);
 
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     try {
-      setLoading(true);
-      const response = await fetch('/api/data');
-      if (!response.ok) {
-        throw new Error('Network response was not ok');
-      }
-      const jsonData = await response.json();
-      setData(jsonData);
+      const response = await fetch('/api/data', { cache: 'no-store' });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      setData(await response.json());
+      setSource('api');
       setError(null);
     } catch (err) {
-      console.error("Error fetching data:", err);
-      setError("Gagal memuat data portofolio. Silakan coba lagi.");
-    } finally {
-      setLoading(false);
+      console.error('Error fetching data:', err);
+      setError('Gagal memuat data terbaru dari server.');
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchData();
-  }, []);
+  }, [fetchData]);
 
   return (
-    <DataContext.Provider value={{ data, loading, error, refetchData: fetchData }}>
+    <DataContext.Provider value={{ data, source, error, refetchData: fetchData }}>
       {children}
     </DataContext.Provider>
   );

@@ -1,11 +1,20 @@
 {
   "hero": {
+    "badge": "Fresh Graduate · S1 Akuntansi Universitas Riau",
     "title1": "Vinola",
     "title2": "Refalina Hasibuan",
+    "role": "Finance · Accounting · Tax",
     "subtitle": "I am a fresh graduate who is highly enthusiastic about developing a career in the professional world. Fast learner, easy to adapt, and ready to face new challenges.",
-    "image": "/images/hero.webp"
+    "highlights": [
+      "IPK 3.80 / 4.00",
+      "Magang di PTPN IV Regional III",
+      "Siap bekerja"
+    ],
+    "image": "/images/hero.webp",
+    "cvUrl": "/cv.pdf"
   },
   "about": {
+    "heading": "Teliti, analitis, dan siap berkontribusi",
     "text": "<p>Halo, saya Vinola Refalina Hasibuan, seorang <strong>Fresh Graduate S1 Akuntansi</strong> dari Universitas Riau yang memiliki gairah mendalam di bidang <strong>Finance, Accounting, dan Tax</strong>.</p><p>Dengan bekal pengetahuan akademis yang kuat dan pengalaman praktis selama magang, saya terlatih dalam mengelola administrasi keuangan, rekonsiliasi data, serta menangani faktur pajak dengan tingkat akurasi yang tinggi.</p><p>Saya adalah individu yang teliti, analitis, dan cepat beradaptasi. Saya percaya bahwa pengelolaan data keuangan yang presisi adalah kunci dari pertumbuhan strategis sebuah perusahaan. Saya siap membawa kemampuan <em>problem-solving</em> dan dedikasi saya untuk memberikan dampak positif di tempat saya bekerja.</p>",
     "image": "/images/about.webp"
   },
