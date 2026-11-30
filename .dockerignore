@@ -1,0 +1,14 @@
+**/node_modules
+**/.env
+**/.env.*
+.git
+.github
+dist
+docs
+deploy
+test
+*.md
+Dockerfile
+docker-compose*.yml
+public/images/img-*
+public/images/file-*
