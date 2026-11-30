@@ -1,5 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="120" fill="#3A5A40" />
-  <path d="M150 150 L256 360 L362 150 L300 150 L256 250 L212 150 Z" fill="#A3B18A" />
-  <path d="M256 400 L390 130 L430 130 L256 470 L82 130 L122 130 Z" fill="#ffffff" opacity="0.95" />
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366f1" />
+      <stop offset="1" stop-color="#38bdf8" />
+    </linearGradient>
+  </defs>
+  <circle cx="256" cy="256" r="256" fill="url(#g)" />
+  <!-- Calligraphic italic "V": thick left stroke, hairline right stroke -->
+  <g transform="translate(256 262) skewX(-12) translate(-256 -262)">
+    <path d="M136 148h74l60 186 78-186h22l-106 248h-34Z" fill="#fff" />
+  </g>
+  <path d="M378 92c3 22 13 33 36 36-23 3-33 14-36 36-3-22-13-33-36-36 23-3 33-14 36-36Z" fill="#fff" opacity="0.95" />
 </svg>
