@@ -35,7 +35,7 @@ npm run dev            # Vite on http://localhost:5173 + API on :3001
 ## Using the CMS
 
 1. Open `/admin` and sign in with `ADMIN_PASSWORD`. The browser keeps a session token for 12 hours (the password itself is never stored).
-2. Pick a section on the left (on phones: the tabs at the top): Beranda, Tentang saya, Pendidikan, Pengalaman, Keahlian, Pelatihan, Kontak.
+2. Pick a section on the left (on phones: the tabs at the top): Beranda, Tentang saya, Fokus karier, Pendidikan, Pengalaman, Keahlian, Pelatihan, Kontak.
 3. Edit the fields. Every field has a short explanation underneath.
    - **Photos:** click or drag an image onto the box; it is uploaded and placed immediately. "Pakai URL" accepts an external link instead.
    - **Galleries:** add several photos at once, reorder with the arrows, remove with ×.

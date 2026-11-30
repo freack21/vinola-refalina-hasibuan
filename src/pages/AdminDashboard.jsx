@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Award, Briefcase, CircleAlert, CircleCheck, ExternalLink, GraduationCap, Home, Loader2, LogOut, Mail, Plus,
+  Award, Briefcase, CircleAlert, Sparkles, CircleCheck, ExternalLink, GraduationCap, Home, Loader2, LogOut, Mail, Plus,
   RotateCcw, Save, User, Wrench,
 } from 'lucide-react';
 import { useData } from '../context/useData';
 import { moveItem } from '../lib/list';
+import { DEFAULT_FOCUS } from '../lib/defaults';
 import { logout, saveData, SessionExpiredError } from '../lib/adminApi';
 import { waLink } from '../lib/contact';
 import {
@@ -15,6 +16,7 @@ import {
 const SECTIONS = [
   { id: 'hero', label: 'Beranda', icon: Home, description: 'Nama, kalimat pembuka, foto utama, dan CV. Bagian paling atas website.' },
   { id: 'about', label: 'Tentang saya', icon: User, description: 'Cerita singkat tentang diri kamu dan foto pendamping.' },
+  { id: 'focus', label: 'Fokus karier', icon: Sparkles, description: 'Bidang yang ingin kamu tekuni (mis. Finance, Accounting, Tax). Tampil sebagai 3 kartu.' },
   { id: 'education', label: 'Pendidikan', icon: GraduationCap, description: 'Kampus, jurusan, IPK, dan mata kuliah unggulan.' },
   { id: 'experience', label: 'Pengalaman', icon: Briefcase, description: 'Magang, kerja, dan kepanitiaan. Urutan di sini = urutan di website.' },
   { id: 'skills', label: 'Keahlian', icon: Wrench, description: 'Technical skills dan soft skills beserta ikonnya.' },
@@ -227,6 +229,36 @@ const TrainingEditor = ({ value, onChange, notify }) => {
   );
 };
 
+const FocusEditor = ({ value, onChange }) => {
+  const update = (i, patch) => onChange(value.map((item, j) => (j === i ? { ...item, ...patch } : item)));
+  return (
+    <div className="space-y-3">
+      {value.map((item, i) => (
+        <ItemCard
+          key={i}
+          index={i}
+          total={value.length}
+          title={item.title}
+          subtitle={item.description}
+          onMove={(to) => onChange(moveItem(value, i, to))}
+          onRemove={() => onChange(value.filter((_, j) => j !== i))}
+          defaultOpen={!item.title}
+        >
+          <div className="grid gap-5 sm:grid-cols-2">
+            <TextInput label="Bidang" value={item.title} onChange={(v) => update(i, { title: v })} placeholder="Finance" />
+            <IconPicker value={item.iconName} onChange={(v) => update(i, { iconName: v })} />
+          </div>
+          <TextArea label="Penjelasan singkat" value={item.description} onChange={(v) => update(i, { description: v })} rows={3} maxLength={180} />
+        </ItemCard>
+      ))}
+      <button type="button" onClick={() => onChange([...value, { title: '', iconName: 'Sparkles', description: '' }])} className="btn btn-secondary w-full border-dashed">
+        <Plus size={18} /> Tambah bidang
+      </button>
+      <p className="field-help">Paling bagus 3 bidang supaya rapi dalam satu baris.</p>
+    </div>
+  );
+};
+
 const ContactEditor = ({ value, set }) => (
   <div className="grid gap-5 sm:grid-cols-2">
     <TextInput label="Email" type="email" value={value.email} onChange={(v) => set({ email: v })} />
@@ -275,8 +307,10 @@ const AdminDashboard = () => {
   // Edit only data that came from the server, never the copy bundled into the site.
   useEffect(() => {
     if (source === 'api' && data && draft === null) {
-      setDraft(clone(data));
-      setSaved(JSON.stringify(data));
+      // Older content has no "focus" yet: start from the defaults the site shows.
+      const initial = { ...clone(data), focus: data.focus ?? clone(DEFAULT_FOCUS) };
+      setDraft(initial);
+      setSaved(JSON.stringify(initial));
     }
   }, [data, source, draft]);
 
@@ -358,6 +392,7 @@ const AdminDashboard = () => {
   const editors = {
     hero: <HeroEditor value={draft.hero} set={setSection('hero')} notify={notify} />,
     about: <AboutEditor value={draft.about} set={setSection('about')} notify={notify} />,
+    focus: <FocusEditor value={draft.focus} onChange={setList('focus')} />,
     education: <EducationEditor value={draft.education} set={setSection('education')} notify={notify} />,
     experience: <ExperienceEditor value={draft.experience} onChange={setList('experience')} notify={notify} />,
     skills: <SkillsEditor value={draft.skills} set={setSection('skills')} />,
