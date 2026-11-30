@@ -19,13 +19,18 @@ npm run dev            # Vite on http://localhost:5173 + API on :3001
 | `npm run dev` | Frontend and backend together, `/api` proxied to the backend |
 | `npm run build` | Production build to `dist/` |
 | `npm run lint` | Oxlint |
+| `npm test` | Server tests and Coolify provisioner tests |
+| `npm start` | Production server (serves `dist/` when it exists) |
 
 ### Environment variables (`.env`)
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `PORT` | `3001` | Backend port |
-| `ADMIN_PASSWORD` | `vinola123` (a warning is logged) | Password for the CMS. **Always set your own in production.** |
+| `ADMIN_PASSWORD` | `vinola123` in development only | Password for the CMS. Required when `NODE_ENV=production` |
+| `DATA_DIR` | unset | Put `data.json`, uploads and backups in this folder (the Docker volume). Unset: `data.json` and `public/images/` in the repo |
+| `HOST` | `0.0.0.0` | Bind address |
+| `TRUST_PROXY` | `loopback, uniquelocal` | Proxies trusted for `X-Forwarded-*` |
 
 ## Using the CMS
 
@@ -64,4 +69,14 @@ Sessions live in memory, so restarting the backend signs everyone out.
 
 ## Deployment
 
-See [deploy.md](deploy.md) (Ubuntu VPS with nginx and PM2).
+Production runs on the DIGISION Coolify instance (`Dockerfile` + `docker-compose.yml`, one Node container with content on a volume). CI deploys every green push to `main`. First-time setup on the server:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/freack21/vinola-refalina-hasibuan/main/deploy/coolify/setup.sh -o setup.sh
+sudo bash setup.sh check
+sudo bash setup.sh deploy --domain vinola.refandi.my.id
+```
+
+See [docs/deploy-coolify.md](docs/deploy-coolify.md) for DNS, the CMS password, moving existing content, backups and troubleshooting. [deploy.md](deploy.md) describes the older VPS setup with nginx and PM2, which still works (without `DATA_DIR`, content stays in `data.json` and `public/images/`).
+
+`npm test` runs the server and Coolify provisioner tests.
