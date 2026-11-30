@@ -1,63 +1,137 @@
-import { ArrowRight, Download } from 'lucide-react';
+import { ArrowRight, Check, Download, GraduationCap, MapPin } from 'lucide-react';
 
-const Hero = ({ data }) => {
+const Stat = ({ label, value, suffix, tone = 'brand' }) => {
+  const tones = {
+    brand: 'text-brand-600',
+    emerald: 'text-emerald-600',
+    amber: 'text-amber-600',
+    sky: 'text-sky-600',
+  };
+  return (
+    <div className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+      <p className="text-xs font-semibold text-slate-500">{label}</p>
+      <p className="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900">
+        {value}
+        {suffix && <span className={`ml-1 text-sm font-bold ${tones[tone]}`}>{suffix}</span>}
+      </p>
+    </div>
+  );
+};
+
+const Hero = ({ data, education, counts, location }) => {
   if (!data) return null;
+  const highlights = (data.highlights || []).filter(Boolean);
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center pt-20 overflow-hidden bg-brand-secondary">
-      <div className="absolute inset-0 z-0">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-brand-primary/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-10 right-10 w-96 h-96 bg-brand-accent/20 rounded-full blur-3xl"></div>
-      </div>
+    <section id="home" className="relative overflow-hidden pb-8 lg:pb-16">
+      <div className="hero-bg pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 w-full grid md:grid-cols-2 gap-12 items-center relative z-10">
-        <div className="space-y-8 fade-in py-8">
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight text-brand-text">
-            {data.title1} <br />
-            <span className="text-brand-primary">{data.title2}</span>
-          </h1>
-          
-          <p className="text-lg md:text-xl text-brand-text-light max-w-md font-light leading-relaxed">
-            {data.subtitle}
+      <div className="container-x pt-14 text-center sm:pt-20">
+        {data.badge && (
+          <p className="pill enter">
+            <GraduationCap size={15} className="text-brand-600" /> {data.badge}
           </p>
-          
-          <div className="flex flex-wrap gap-4 pt-4">
-            <a href="#about" className="px-8 py-4 bg-brand-primary text-white rounded-full font-medium hover:bg-brand-accent transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-accent/30 flex items-center gap-2 group">
-              Kenali Lebih Lanjut
-              <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-            </a>
-            
-            <a href="/cv.pdf" target="_blank" rel="noopener noreferrer" className="px-8 py-4 bg-white text-brand-text rounded-full font-medium border border-gray-200 hover:border-brand-primary hover:text-brand-primary transition-all flex items-center gap-2">
-              <Download size={18} />
-              Unduh CV
-            </a>
-          </div>
+        )}
+
+        <h1 className="enter enter-2 mx-auto mt-6 max-w-4xl text-[2.4rem] leading-[1.1] font-extrabold tracking-tight text-balance sm:text-6xl lg:text-[4.1rem] lg:leading-[1.05]">
+          {data.title1} <span className="grad-text">{data.title2}</span>
+        </h1>
+
+        {data.role && (
+          <p className="enter enter-2 mt-4 text-sm font-bold tracking-[0.14em] text-slate-500 uppercase">{data.role}</p>
+        )}
+
+        <p className="enter enter-3 mx-auto mt-5 max-w-2xl text-base leading-relaxed text-pretty text-slate-600 sm:text-lg">
+          {data.subtitle}
+        </p>
+
+        <div className="enter enter-3 mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a href="#contact" className="btn btn-primary btn-lg w-full sm:w-auto">
+            Hubungi saya <ArrowRight size={18} />
+          </a>
+          <a href={data.cvUrl || '/cv.pdf'} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-lg w-full sm:w-auto">
+            <Download size={18} /> Unduh CV
+          </a>
         </div>
 
-        <div className="relative fade-in hidden md:block">
-          <div className="absolute inset-0 bg-gradient-to-tr from-brand-primary/20 to-transparent rounded-full transform scale-105 blur-lg"></div>
-          <img 
-            src={data.image || "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1000&auto=format&fit=crop"} 
-            alt="Vinola Profile" 
-            fetchPriority="high"
-            decoding="async"
-            width="400"
-            height="500"
-            className="w-full max-w-md mx-auto relative z-10 rounded-3xl shadow-2xl object-cover aspect-[4/5] transform hover:scale-[1.02] transition-transform duration-500"
-          />
-          
-          {/* Floating Element */}
-          {/* <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl z-20 animate-bounce" style={{ animationDuration: '3s' }}>
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-                <span className="text-green-600 text-2xl">✨</span>
-              </div>
-              <div>
-                <p className="font-bold text-gray-800">Fresh Graduate</p>
-                <p className="text-sm text-gray-500">Siap Bekerja</p>
-              </div>
+        {highlights.length > 0 && (
+          <ul className="enter enter-4 mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-slate-600">
+            {highlights.map((item) => (
+              <li key={item} className="flex items-center gap-1.5">
+                <Check size={16} className="text-emerald-500" /> {item}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      {/* Profile "window": photo + key numbers, echoing a product screenshot frame. */}
+      <div className="container-x enter enter-4 mt-14 sm:mt-16">
+        <div className="frame mx-auto max-w-5xl">
+          <div className="flex h-9 items-center gap-1.5 border-b border-slate-200 bg-slate-50 px-4">
+            <span className="size-2.5 rounded-full bg-slate-300" />
+            <span className="size-2.5 rounded-full bg-slate-300" />
+            <span className="size-2.5 rounded-full bg-slate-300" />
+            <span className="mx-auto rounded-md border border-slate-200 bg-white px-3 py-0.5 text-[11px] font-medium text-slate-400">
+              {(data.title1 || 'profil').toLowerCase()} / profil
+            </span>
+          </div>
+
+          <div className="grid items-center gap-6 p-4 sm:p-6 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-8">
+            <div className="relative overflow-hidden rounded-xl bg-slate-100">
+              <img
+                src={data.image || '/images/hero.webp'}
+                alt={`Foto ${data.title1} ${data.title2}`}
+                fetchPriority="high"
+                decoding="async"
+                width="480"
+                height="560"
+                className="aspect-[4/5] size-full object-cover"
+              />
             </div>
-          </div> */}
+
+            <div className="flex flex-col gap-5 text-left">
+              <div>
+                <p className="text-xs font-bold tracking-wider text-slate-400 uppercase">Ringkasan</p>
+                <p className="mt-1 text-xl font-extrabold tracking-tight text-slate-900">
+                  {data.title1} {data.title2}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {education?.degree && <span className="chip">{education.degree}</span>}
+                  {education?.institution && <span className="chip">{education.institution}</span>}
+                  {location && (
+                    <span className="chip gap-1">
+                      <MapPin size={13} /> {location.split(',')[0]}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                {education?.gpa && <Stat label="IPK" value={education.gpa} suffix={`/ ${education.maxGpa || '4.00'}`} />}
+                <Stat label="Pengalaman" value={counts.experience} suffix="kegiatan" tone="emerald" />
+                <Stat label="Pelatihan" value={counts.training} suffix="sertifikat" tone="amber" />
+                <Stat label="Keahlian" value={counts.skills} suffix="skill" tone="sky" />
+              </div>
+
+              {education?.gpa && (
+                <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-4">
+                  <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+                    <span>Capaian akademik</span>
+                    <span className="text-brand-600">
+                      {Math.round((parseFloat(education.gpa) / parseFloat(education.maxGpa || '4')) * 100)}%
+                    </span>
+                  </div>
+                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-brand-600 to-sky-accent"
+                      style={{ width: `${Math.min(100, (parseFloat(education.gpa) / parseFloat(education.maxGpa || '4')) * 100)}%` }}
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </section>

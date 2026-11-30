@@ -1,39 +1,40 @@
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
 
-const ImageModal = ({ isOpen, imageUrl, onClose }) => {
+const ImageModal = ({ imageUrl, onClose }) => {
   useEffect(() => {
-    const handleEsc = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    if (isOpen) {
-      window.addEventListener('keydown', handleEsc);
-      document.body.style.overflow = 'hidden';
-    }
+    if (!imageUrl) return undefined;
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
     return () => {
-      window.removeEventListener('keydown', handleEsc);
-      document.body.style.overflow = 'unset';
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
     };
-  }, [isOpen, onClose]);
+  }, [imageUrl, onClose]);
 
-  if (!isOpen || !imageUrl) return null;
+  if (!imageUrl) return null;
 
   return (
-    <div 
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-brand-primary/95 backdrop-blur-sm p-4 fade-in cursor-pointer"
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Pratinjau gambar"
+      className="fade-in fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
-      <button 
+      <button
+        type="button"
         onClick={onClose}
-        aria-label="Close Modal"
-        className="absolute top-4 right-4 md:top-8 md:right-8 text-white p-2 hover:bg-white/20 rounded-full transition-colors z-10"
+        aria-label="Tutup pratinjau"
+        className="absolute top-4 right-4 rounded-full bg-white/10 p-2 text-white transition hover:bg-white/20"
       >
-        <X size={32} />
+        <X size={24} />
       </button>
-      <img 
-        src={imageUrl} 
-        alt="Preview" 
-        className="max-w-[95vw] max-h-[90vh] md:max-w-[90vw] md:max-h-[90vh] object-contain rounded-xl shadow-2xl scale-in cursor-default"
+      <img
+        src={imageUrl}
+        alt="Pratinjau"
+        className="scale-in max-h-[88vh] max-w-[94vw] rounded-2xl object-contain shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       />
     </div>

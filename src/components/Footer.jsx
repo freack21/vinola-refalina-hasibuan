@@ -1,12 +1,18 @@
-const Footer = () => {
-  const year = new Date().getFullYear();
-  return (
-    <footer className="bg-brand-background py-8 border-t border-gray-100 text-center">
-      <p className="text-brand-text-light text-sm">
-        &copy; {year} Vinola Refalina Hasibuan. All Rights Reserved.
+import { ArrowUp } from 'lucide-react';
+import { Logo } from './Navbar';
+
+const Footer = ({ name, fullName }) => (
+  <footer className="border-t border-slate-200">
+    <div className="container-x flex flex-col items-center justify-between gap-4 py-8 sm:flex-row">
+      <Logo name={name} />
+      <p className="text-sm text-slate-500">
+        &copy; {new Date().getFullYear()} {fullName}
       </p>
-    </footer>
-  );
-};
+      <a href="#home" className="btn btn-ghost btn-sm">
+        Kembali ke atas <ArrowUp size={16} />
+      </a>
+    </div>
+  </footer>
+);
 
 export default Footer;

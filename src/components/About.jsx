@@ -1,33 +1,32 @@
+import { useMemo } from 'react';
+import { sanitizeHtml } from '../lib/html';
+
 const About = ({ data }) => {
+  const html = useMemo(() => sanitizeHtml(data?.text), [data?.text]);
   if (!data) return null;
 
   return (
-    <section id="about" className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-16 items-center">
-        
-        <div className="order-2 md:order-1 relative">
-          <div className="absolute inset-0 bg-brand-secondary transform translate-x-4 translate-y-4 rounded-xl -z-10"></div>
-          <img 
-            src={data.image || "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=1000&auto=format&fit=crop"} 
-            alt="Accounting & Finance Workspace" 
-            loading="lazy"
-            decoding="async"
-            width="500"
-            height="400"
-            className="w-full h-auto rounded-xl shadow-lg object-cover"
-          />
-        </div>
-        
-        <div className="order-1 md:order-2">
-          <h2 className="text-4xl md:text-5xl font-bold text-brand-primary mb-6">About Me.</h2>
-          <div className="w-16 h-1 bg-brand-accent mb-8"></div>
-          
-          <div 
-            className="space-y-6 text-brand-text-light text-lg font-light leading-relaxed"
-            dangerouslySetInnerHTML={{ __html: data.text }}
-          />
+    <section id="about" className="section">
+      <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="reveal order-2 lg:order-1">
+          <div className="frame p-2">
+            <img
+              src={data.image || '/images/about.webp'}
+              alt="Foto tentang saya"
+              loading="lazy"
+              decoding="async"
+              width="560"
+              height="440"
+              className="aspect-[5/4] w-full rounded-xl object-cover"
+            />
+          </div>
         </div>
 
+        <div className="reveal order-1 lg:order-2">
+          <p className="eyebrow">Tentang saya</p>
+          <h2 className="heading-2">{data.heading || 'Teliti, analitis, dan siap berkontribusi'}</h2>
+          <div className="prose-about mt-6" dangerouslySetInnerHTML={{ __html: html }} />
+        </div>
       </div>
     </section>
   );
