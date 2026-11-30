@@ -1,16 +1,67 @@
-# React + Vite
+# Vinola Refalina Hasibuan — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal portfolio with a built-in CMS, live at [vinola.refandi.my.id](https://vinola.refandi.my.id/).
 
-Currently, two official plugins are available:
+- **Site:** React 19 + Vite + Tailwind CSS 4, clean white design (Plus Jakarta Sans, indigo accent).
+- **CMS:** `/admin`, edits every section of the site without touching code.
+- **Backend:** a small Express server (`server.js`) that stores content in `data.json` and uploads in `public/images/`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Getting started
 
-## React Compiler
+```bash
+cp .env.example .env   # then set a strong ADMIN_PASSWORD
+npm ci
+npm run dev            # Vite on http://localhost:5173 + API on :3001
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Script | Purpose |
+| --- | --- |
+| `npm run dev` | Frontend and backend together, `/api` proxied to the backend |
+| `npm run build` | Production build to `dist/` |
+| `npm run lint` | Oxlint |
 
-## Expanding the Oxlint configuration
+### Environment variables (`.env`)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `PORT` | `3001` | Backend port |
+| `ADMIN_PASSWORD` | `vinola123` (a warning is logged) | Password for the CMS. **Always set your own in production.** |
+
+## Using the CMS
+
+1. Open `/admin` and sign in with `ADMIN_PASSWORD`. The browser keeps a session token for 12 hours (the password itself is never stored).
+2. Pick a section on the left (on phones: the tabs at the top): Beranda, Tentang saya, Pendidikan, Pengalaman, Keahlian, Pelatihan, Kontak.
+3. Edit the fields. Every field has a short explanation underneath.
+   - **Photos:** click or drag an image onto the box; it is uploaded and placed immediately. "Pakai URL" accepts an external link instead.
+   - **Galleries:** add several photos at once, reorder with the arrows, remove with ×.
+   - **Lists** (bullet points, courses, highlights): press Enter (Ctrl+Enter in multi-line points) to add the next line; reorder with the arrows.
+   - **Experience / training / skills:** each item is a card. Open it to edit, use the arrows to change the order shown on the site, and the trash icon (with confirmation) to delete.
+   - **Icons:** "Ganti ikon" opens a picker.
+   - **About text:** select words and press **B** / *I* for bold or italic. Pasted text from Word/Docs is cleaned automatically.
+   - **CV:** upload a new PDF in Beranda; the "Unduh CV" button uses it.
+4. The top bar shows **Tersimpan** / **Belum disimpan**, and an orange dot marks every section with unsaved changes. Click **Simpan** (or press Ctrl+S). "Batalkan" reverts to the last saved version. Leaving the page with unsaved changes asks for confirmation.
+
+Uploads accept JPG, PNG, WEBP, GIF, AVIF and PDF up to 10 MB.
+
+## How content is served
+
+- `data.json` is bundled into the site at build time, so the page renders instantly and still works if the API is down. The browser then loads the latest content from `GET /api/data`, which is what the CMS edits.
+- The CMS saves through `POST /api/data` (session token required). The file is written atomically, so a crash never leaves it half-written.
+- Uploaded files go to `public/images/` and are served by nginx at `/images/` (see [deploy.md](deploy.md)). They are **not** part of `dist/`, so back up `data.json` and `public/images/` together.
+
+## API
+
+| Method | Path | Auth | Purpose |
+| --- | --- | --- | --- |
+| `GET` | `/api/data` | — | Portfolio content |
+| `POST` | `/api/login` | — | `{ password }` → `{ token }`; 10 failed attempts per 15 min per IP |
+| `GET` | `/api/session` | Bearer | Checks a token |
+| `POST` | `/api/logout` | Bearer | Ends the session |
+| `POST` | `/api/data` | Bearer | Saves content (validated) |
+| `POST` | `/api/upload` | Bearer | Multipart field `file`; returns `{ url }` |
+
+Sessions live in memory, so restarting the backend signs everyone out.
+
+## Deployment
+
+See [deploy.md](deploy.md) (Ubuntu VPS with nginx and PM2).
