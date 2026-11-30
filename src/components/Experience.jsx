@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Calendar } from 'lucide-react';
 import { iconFor } from '../lib/icons';
 import SectionHeading from './SectionHeading';
 import Gallery from './Gallery';
@@ -14,29 +13,28 @@ const Experience = ({ data }) => {
       <div className="container-x">
         <SectionHeading
           eyebrow="Pengalaman"
-          title="Magang & organisasi"
-          lead="Pengalaman kerja dan kepanitiaan yang membentuk ketelitian dan kerja sama tim."
+          title="Perjalanan profesional"
+          lead="Magang dan kepanitiaan yang mengasah ketelitian, tanggung jawab, dan kerja sama tim."
         />
 
-        <ol className="relative mx-auto mt-14 max-w-4xl space-y-6 before:absolute before:top-2 before:bottom-2 before:left-[21px] before:w-px before:bg-slate-200 sm:before:left-[27px]">
+        <div className="mx-auto mt-14 max-w-4xl space-y-6">
           {data.map((exp, index) => {
             const Icon = iconFor(exp.iconName);
             return (
-              <li key={`${exp.company}-${index}`} className="reveal relative flex gap-4 sm:gap-6">
-                <span className="icon-tile relative z-10 bg-white sm:size-14">
-                  <Icon size={20} />
-                </span>
-                <article className="card card-hover min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    {exp.type && <span className="chip">{exp.type}</span>}
-                    {exp.date && (
-                      <span className="flex items-center gap-1.5 text-[13px] font-semibold text-slate-500">
-                        <Calendar size={14} /> {exp.date}
-                      </span>
-                    )}
+              <article key={`${exp.company}-${index}`} className="card-soft card-soft-hover reveal grid gap-6 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-8">
+                <div className="flex items-center gap-3 md:flex-col md:items-start md:gap-4 md:border-r md:border-brand-100/70 md:pr-6">
+                  <span className={`grid size-12 shrink-0 place-items-center rounded-full ring-1 ${index % 2 ? 'bg-sky-50 text-sky-600 ring-sky-100' : 'bg-brand-50 text-brand-600 ring-brand-100'}`}>
+                    <Icon size={20} />
+                  </span>
+                  <div>
+                    {exp.date && <p className="accent text-[15px]">{exp.date}</p>}
+                    {exp.type && <p className="mt-0.5 text-xs font-bold tracking-wider text-slate-400 uppercase">{exp.type}</p>}
                   </div>
-                  <h3 className="mt-3 text-lg font-bold tracking-tight sm:text-xl">{exp.company}</h3>
-                  {exp.role && <p className="mt-0.5 font-semibold text-brand-600">{exp.role}</p>}
+                </div>
+
+                <div className="min-w-0">
+                  <h3 className="text-xl font-bold tracking-tight">{exp.company}</h3>
+                  {exp.role && <p className="mt-1 font-semibold text-brand-600">{exp.role}</p>}
                   {exp.points?.length > 0 && (
                     <ul className="bullet-list mt-4">
                       {exp.points.map((point, i) => (
@@ -45,11 +43,11 @@ const Experience = ({ data }) => {
                     </ul>
                   )}
                   <Gallery images={exp.gallery} label="Dokumentasi" alt={exp.company} onOpen={setPreview} />
-                </article>
-              </li>
+                </div>
+              </article>
             );
           })}
-        </ol>
+        </div>
       </div>
       <ImageModal imageUrl={preview} onClose={() => setPreview(null)} />
     </section>

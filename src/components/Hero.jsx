@@ -1,137 +1,103 @@
-import { ArrowRight, Check, Download, GraduationCap, MapPin } from 'lucide-react';
+import { ArrowRight, Download, GraduationCap, Heart, MapPin } from 'lucide-react';
+import Sparkle from './Sparkle';
 
-const Stat = ({ label, value, suffix, tone = 'brand' }) => {
-  const tones = {
-    brand: 'text-brand-600',
-    emerald: 'text-emerald-600',
-    amber: 'text-amber-600',
-    sky: 'text-sky-600',
-  };
-  return (
-    <div className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
-      <p className="text-xs font-semibold text-slate-500">{label}</p>
-      <p className="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900">
-        {value}
-        {suffix && <span className={`ml-1 text-sm font-bold ${tones[tone]}`}>{suffix}</span>}
-      </p>
-    </div>
-  );
-};
-
-const Hero = ({ data, education, counts, location }) => {
+const Hero = ({ data, education, location }) => {
   if (!data) return null;
   const highlights = (data.highlights || []).filter(Boolean);
+  const roles = (data.role || '').split(/[·•|,]/).map((r) => r.trim()).filter(Boolean);
 
   return (
-    <section id="home" className="relative overflow-hidden pb-8 lg:pb-16">
-      <div className="hero-bg pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+    <section id="home" className="soft-bg relative -mt-[4.25rem] overflow-hidden pt-[4.25rem]">
+      <div className="container-x grid items-center gap-14 pt-10 pb-20 sm:pt-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10 lg:pb-28">
+        {/* Text */}
+        <div className="text-center lg:text-left">
+          {data.badge && (
+            <p className="pill enter mx-auto lg:mx-0">
+              <GraduationCap size={15} className="text-brand-600" /> {data.badge}
+            </p>
+          )}
 
-      <div className="container-x pt-14 text-center sm:pt-20">
-        {data.badge && (
-          <p className="pill enter">
-            <GraduationCap size={15} className="text-brand-600" /> {data.badge}
+          <p className="accent enter enter-2 mt-7 text-xl sm:text-2xl">Halo, saya</p>
+          <h1 className="enter enter-2 mt-1 text-[2.6rem] leading-[1.05] font-extrabold tracking-tight text-balance text-slate-900 sm:text-6xl lg:text-[4.2rem]">
+            {data.title1} <span className="grad-text">{data.title2}</span>
+          </h1>
+
+          {roles.length > 0 && (
+            <ul className="enter enter-3 mt-6 flex flex-wrap justify-center gap-2 lg:justify-start" aria-label="Bidang">
+              {roles.map((role, i) => (
+                <li key={role} className={`pill-soft ${i % 2 ? 'pill-sky' : ''}`}>
+                  <Heart size={12} className="fill-current" /> {role}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <p className="enter enter-3 mx-auto mt-6 max-w-xl text-base leading-relaxed text-pretty text-slate-600 sm:text-lg lg:mx-0">
+            {data.subtitle}
           </p>
-        )}
 
-        <h1 className="enter enter-2 mx-auto mt-6 max-w-4xl text-[2.4rem] leading-[1.1] font-extrabold tracking-tight text-balance sm:text-6xl lg:text-[4.1rem] lg:leading-[1.05]">
-          {data.title1} <span className="grad-text">{data.title2}</span>
-        </h1>
-
-        {data.role && (
-          <p className="enter enter-2 mt-4 text-sm font-bold tracking-[0.14em] text-slate-500 uppercase">{data.role}</p>
-        )}
-
-        <p className="enter enter-3 mx-auto mt-5 max-w-2xl text-base leading-relaxed text-pretty text-slate-600 sm:text-lg">
-          {data.subtitle}
-        </p>
-
-        <div className="enter enter-3 mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a href="#contact" className="btn btn-primary btn-lg w-full sm:w-auto">
-            Hubungi saya <ArrowRight size={18} />
-          </a>
-          <a href={data.cvUrl || '/cv.pdf'} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-lg w-full sm:w-auto">
-            <Download size={18} /> Unduh CV
-          </a>
-        </div>
-
-        {highlights.length > 0 && (
-          <ul className="enter enter-4 mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-slate-600">
-            {highlights.map((item) => (
-              <li key={item} className="flex items-center gap-1.5">
-                <Check size={16} className="text-emerald-500" /> {item}
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-
-      {/* Profile "window": photo + key numbers, echoing a product screenshot frame. */}
-      <div className="container-x enter enter-4 mt-14 sm:mt-16">
-        <div className="frame mx-auto max-w-5xl">
-          <div className="flex h-9 items-center gap-1.5 border-b border-slate-200 bg-slate-50 px-4">
-            <span className="size-2.5 rounded-full bg-slate-300" />
-            <span className="size-2.5 rounded-full bg-slate-300" />
-            <span className="size-2.5 rounded-full bg-slate-300" />
-            <span className="mx-auto rounded-md border border-slate-200 bg-white px-3 py-0.5 text-[11px] font-medium text-slate-400">
-              {(data.title1 || 'profil').toLowerCase()} / profil
-            </span>
+          <div className="enter enter-4 mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+            <a href="#contact" className="btn btn-primary btn-pill btn-lg w-full sm:w-auto">
+              Hubungi saya <ArrowRight size={18} />
+            </a>
+            <a href={data.cvUrl || '/cv.pdf'} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-pill btn-lg w-full sm:w-auto">
+              <Download size={18} /> Unduh CV
+            </a>
           </div>
 
-          <div className="grid items-center gap-6 p-4 sm:p-6 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-8">
-            <div className="relative overflow-hidden rounded-xl bg-slate-100">
+          {highlights.length > 0 && (
+            <ul className="enter enter-4 mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-medium text-slate-600 lg:justify-start">
+              {highlights.map((item) => (
+                <li key={item} className="flex items-center gap-2">
+                  <Sparkle size={12} className="text-brand-500" /> {item}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        {/* Portrait in an arch, with soft blobs and floating notes */}
+        <div className="enter enter-3 relative mx-auto w-full max-w-[22rem] sm:max-w-[25rem]">
+          <div className="blob -top-6 -left-10 size-56 bg-brand-200/70" />
+          <div className="blob -right-8 bottom-10 size-56 bg-sky-200/70" />
+          <Sparkle className="absolute -top-2 right-6 z-20 text-brand-300" size={26} />
+          <Sparkle className="absolute bottom-24 -left-5 z-20 text-sky-400" size={18} delay={1.2} />
+
+          <div className="arch relative z-10 bg-gradient-to-b from-brand-100 via-white to-sky-100 p-3 shadow-[0_40px_80px_-40px_rgba(79,70,229,0.55)]">
+            <div className="arch overflow-hidden bg-brand-50">
               <img
                 src={data.image || '/images/hero.webp'}
                 alt={`Foto ${data.title1} ${data.title2}`}
                 fetchPriority="high"
                 decoding="async"
-                width="480"
-                height="560"
-                className="aspect-[4/5] size-full object-cover"
+                width="400"
+                height="520"
+                className="aspect-[4/5.2] w-full object-cover"
               />
             </div>
+          </div>
 
-            <div className="flex flex-col gap-5 text-left">
-              <div>
-                <p className="text-xs font-bold tracking-wider text-slate-400 uppercase">Ringkasan</p>
-                <p className="mt-1 text-xl font-extrabold tracking-tight text-slate-900">
-                  {data.title1} {data.title2}
+          {education?.gpa && (
+            <div className="float-slow absolute top-[18%] -left-4 z-20 rounded-2xl border border-brand-100 bg-white/95 px-4 py-3 shadow-lg backdrop-blur sm:-left-12">
+              <p className="text-xs font-semibold text-slate-500">IPK</p>
+              <p className="text-2xl font-extrabold tracking-tight text-slate-900">
+                {education.gpa}
+                <span className="text-sm font-bold text-brand-500"> / {education.maxGpa || '4.00'}</span>
+              </p>
+            </div>
+          )}
+
+          {(education?.degree || location) && (
+            <div className="float-slow absolute -right-3 bottom-[12%] z-20 max-w-[13rem] rounded-2xl border border-sky-100 bg-white/95 px-4 py-3 shadow-lg backdrop-blur sm:-right-10" style={{ animationDelay: '1.5s' }}>
+              {education?.degree && <p className="text-sm font-bold text-slate-900">{education.degree}</p>}
+              {education?.institution && <p className="text-xs font-medium text-slate-500">{education.institution}</p>}
+              {location && (
+                <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-sky-600">
+                  <MapPin size={12} /> {location.split(',')[0]}
                 </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {education?.degree && <span className="chip">{education.degree}</span>}
-                  {education?.institution && <span className="chip">{education.institution}</span>}
-                  {location && (
-                    <span className="chip gap-1">
-                      <MapPin size={13} /> {location.split(',')[0]}
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                {education?.gpa && <Stat label="IPK" value={education.gpa} suffix={`/ ${education.maxGpa || '4.00'}`} />}
-                <Stat label="Pengalaman" value={counts.experience} suffix="kegiatan" tone="emerald" />
-                <Stat label="Pelatihan" value={counts.training} suffix="sertifikat" tone="amber" />
-                <Stat label="Keahlian" value={counts.skills} suffix="skill" tone="sky" />
-              </div>
-
-              {education?.gpa && (
-                <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-4">
-                  <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
-                    <span>Capaian akademik</span>
-                    <span className="text-brand-600">
-                      {Math.round((parseFloat(education.gpa) / parseFloat(education.maxGpa || '4')) * 100)}%
-                    </span>
-                  </div>
-                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200">
-                    <div
-                      className="h-full rounded-full bg-gradient-to-r from-brand-600 to-sky-accent"
-                      style={{ width: `${Math.min(100, (parseFloat(education.gpa) / parseFloat(education.maxGpa || '4')) * 100)}%` }}
-                    />
-                  </div>
-                </div>
               )}
             </div>
-          </div>
+          )}
         </div>
       </div>
     </section>

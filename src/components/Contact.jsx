@@ -1,5 +1,6 @@
 import { ArrowUpRight, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { waLink } from '../lib/contact';
+import Sparkle from './Sparkle';
 
 const LinkedInIcon = (props) => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
@@ -19,61 +20,63 @@ const Contact = ({ data }) => {
   return (
     <section id="contact" className="section">
       <div className="container-x">
-        <div className="cta-bg reveal relative overflow-hidden rounded-3xl px-6 py-14 text-center text-white sm:px-12 sm:py-20">
-          <p className="text-sm font-bold tracking-[0.14em] text-white/70 uppercase">Hubungi saya</p>
-          <h2 className="mx-auto mt-3 max-w-2xl text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
-            Mari terhubung dan bekerja sama
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base text-pretty text-white/80 sm:text-lg">
-            Saya terbuka untuk peluang kerja, magang, diskusi, maupun kolaborasi di bidang keuangan, akuntansi, dan pajak.
-          </p>
+        <div className="ribbon-bg reveal relative overflow-hidden rounded-[2.5rem] px-6 py-14 text-center ring-1 ring-brand-100 sm:px-12 sm:py-20">
+          <div className="blob -top-20 -left-16 size-72 bg-brand-200/60" />
+          <div className="blob -right-16 -bottom-24 size-72 bg-sky-200/60" />
+          <Sparkle className="absolute top-10 right-[12%] text-brand-300" size={26} />
+          <Sparkle className="absolute bottom-12 left-[10%] text-sky-400" size={18} delay={1} />
 
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            {data.email && (
-              <a href={`mailto:${data.email}`} className="btn btn-white btn-lg w-full sm:w-auto">
-                <Mail size={18} /> Kirim email
-              </a>
-            )}
-            {data.whatsapp && (
-              <a
-                href={waLink(data.whatsapp)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-lg w-full border border-white/30 bg-white/10 text-white hover:bg-white/20 sm:w-auto"
-              >
-                <MessageCircle size={18} /> Chat WhatsApp
-              </a>
-            )}
+          <div className="relative">
+            <p className="accent text-lg">Mari terhubung</p>
+            <h2 className="mx-auto mt-2 max-w-2xl text-3xl font-extrabold tracking-tight text-balance sm:text-[2.6rem]">
+              Senang bisa berdiskusi dan bekerja sama
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-base text-pretty text-slate-600 sm:text-lg">
+              Terbuka untuk peluang kerja, magang, maupun kolaborasi di bidang keuangan, akuntansi, dan perpajakan.
+            </p>
+
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              {data.email && (
+                <a href={`mailto:${data.email}`} className="btn btn-primary btn-pill btn-lg w-full sm:w-auto">
+                  <Mail size={18} /> Kirim email
+                </a>
+              )}
+              {data.whatsapp && (
+                <a href={waLink(data.whatsapp)} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-pill btn-lg w-full sm:w-auto">
+                  <MessageCircle size={18} /> Chat WhatsApp
+                </a>
+              )}
+            </div>
+
+            <ul className="mx-auto mt-12 grid max-w-3xl gap-3 text-left sm:grid-cols-2">
+              {methods.map(({ icon: Icon, label, value, href, external }) => {
+                const body = (
+                  <>
+                    <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gradient-to-b from-brand-50 to-sky-50 text-brand-600 ring-1 ring-brand-100">
+                      <Icon width={18} height={18} size={18} />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-xs font-semibold text-slate-500">{label}</span>
+                      <span className="block truncate text-sm font-semibold text-slate-900">{value}</span>
+                    </span>
+                    {href && <ArrowUpRight size={16} className="ml-auto shrink-0 text-brand-300" />}
+                  </>
+                );
+                const cls = 'flex items-center gap-3 rounded-2xl border border-white bg-white/80 p-4 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:shadow-md';
+                return (
+                  <li key={label}>
+                    {href ? (
+                      <a href={href} className={cls} {...(external && { target: '_blank', rel: 'noopener noreferrer' })}>
+                        {body}
+                      </a>
+                    ) : (
+                      <div className={cls}>{body}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-
-          <ul className="mx-auto mt-12 grid max-w-3xl gap-3 text-left sm:grid-cols-2">
-            {methods.map(({ icon: Icon, label, value, href, external }) => {
-              const body = (
-                <>
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/15">
-                    <Icon width={18} height={18} size={18} />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-xs font-semibold text-white/60">{label}</span>
-                    <span className="block truncate text-sm font-semibold">{value}</span>
-                  </span>
-                  {href && <ArrowUpRight size={16} className="ml-auto shrink-0 text-white/50" />}
-                </>
-              );
-              const cls = 'flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur transition hover:bg-white/15';
-              return (
-                <li key={label}>
-                  {href ? (
-                    <a href={href} className={cls} {...(external && { target: '_blank', rel: 'noopener noreferrer' })}>
-                      {body}
-                    </a>
-                  ) : (
-                    <div className={cls}>{body}</div>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
         </div>
       </div>
     </section>

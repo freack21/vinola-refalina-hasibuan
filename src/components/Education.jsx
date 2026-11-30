@@ -5,64 +5,54 @@ import SectionHeading from './SectionHeading';
 const Education = ({ data }) => {
   const [logoFailed, setLogoFailed] = useState(false);
   if (!data) return null;
-  const pct = Math.min(100, (parseFloat(data.gpa) / parseFloat(data.maxGpa || '4')) * 100) || 0;
 
   return (
-    <section id="education" className="section section-alt">
+    <section id="education" className="section ribbon-bg">
       <div className="container-x">
         <SectionHeading eyebrow="Pendidikan" title="Latar belakang akademik" />
 
-        <div className="card reveal mx-auto mt-12 max-w-4xl sm:p-8">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-            <div className="grid size-20 shrink-0 place-items-center rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
-              {data.logo && !logoFailed ? (
-                <img
-                  src={data.logo}
-                  alt={`Logo ${data.institution}`}
-                  loading="lazy"
-                  onError={() => setLogoFailed(true)}
-                  className="size-full object-contain"
-                />
-              ) : (
-                <GraduationCap className="text-brand-600" size={32} />
-              )}
+        <div className="card-soft reveal mx-auto mt-14 max-w-4xl">
+          <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto]">
+            <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:items-start sm:text-left">
+              <div className="grid size-20 shrink-0 place-items-center rounded-full bg-white p-3 shadow-sm ring-1 ring-brand-100">
+                {data.logo && !logoFailed ? (
+                  <img src={data.logo} alt={`Logo ${data.institution}`} loading="lazy" onError={() => setLogoFailed(true)} className="size-full object-contain" />
+                ) : (
+                  <GraduationCap className="text-brand-600" size={30} />
+                )}
+              </div>
+              <div>
+                <span className="pill-soft">{data.period}</span>
+                <h3 className="mt-3 text-2xl font-extrabold tracking-tight">{data.institution}</h3>
+                <p className="accent mt-1 text-lg">{data.degree}</p>
+              </div>
             </div>
 
-            <div className="min-w-0 flex-1">
-              <span className="chip">{data.period}</span>
-              <h3 className="mt-3 text-2xl font-extrabold tracking-tight">{data.institution}</h3>
-              <p className="mt-1 font-semibold text-slate-600">{data.degree}</p>
-
-              {data.gpa && (
-                <div className="mt-6 rounded-xl border border-slate-200/80 bg-slate-50 p-4 sm:max-w-sm">
-                  <div className="flex items-baseline justify-between">
-                    <span className="text-sm font-semibold text-slate-500">IPK</span>
-                    <span className="text-2xl font-extrabold tracking-tight">
-                      {data.gpa} <span className="text-sm font-bold text-slate-400">/ {data.maxGpa || '4.00'}</span>
-                    </span>
-                  </div>
-                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200">
-                    <div className="h-full rounded-full bg-gradient-to-r from-brand-600 to-sky-accent" style={{ width: `${pct}%` }} />
-                  </div>
+            {data.gpa && (
+              <div className="mx-auto grid size-36 place-items-center rounded-full bg-gradient-to-br from-brand-50 to-sky-50 text-center ring-1 ring-brand-100">
+                <div>
+                  <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">IPK</p>
+                  <p className="text-4xl font-extrabold tracking-tight text-slate-900">{data.gpa}</p>
+                  <p className="text-sm font-semibold text-brand-500">dari {data.maxGpa || '4.00'}</p>
                 </div>
-              )}
-
-              {data.courses?.length > 0 && (
-                <div className="mt-6 border-t border-slate-100 pt-6">
-                  <p className="flex items-center gap-2 text-sm font-bold text-slate-800">
-                    <BookOpen size={16} className="text-brand-600" /> Mata kuliah unggulan
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {data.courses.map((course) => (
-                      <span key={course} className="chip">
-                        {course}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
+              </div>
+            )}
           </div>
+
+          {data.courses?.length > 0 && (
+            <div className="mt-8 border-t border-brand-100/70 pt-7">
+              <p className="flex items-center justify-center gap-2 text-sm font-bold text-slate-800 sm:justify-start">
+                <BookOpen size={16} className="text-brand-500" /> Mata kuliah unggulan
+              </p>
+              <div className="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">
+                {data.courses.map((course, i) => (
+                  <span key={course} className={`pill-soft ${i % 2 ? 'pill-sky' : ''}`}>
+                    {course}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

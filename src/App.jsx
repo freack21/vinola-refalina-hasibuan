@@ -7,6 +7,8 @@ import { useReveal } from './hooks/useReveal';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
+import Focus from './components/Focus';
+import { DEFAULT_FOCUS } from './lib/defaults';
 import Education from './components/Education';
 import Experience from './components/Experience';
 import Skills from './components/Skills';
@@ -23,7 +25,6 @@ const Portfolio = () => {
   const { data } = useData();
   useReveal([data]);
 
-  const skillCount = (data.skills?.technical?.length || 0) + (data.skills?.soft?.length || 0);
   const fullName = `${data.hero?.title1 ?? ''} ${data.hero?.title2 ?? ''}`.trim();
 
   return (
@@ -33,13 +34,9 @@ const Portfolio = () => {
       </a>
       <Navbar name={data.hero?.title1} />
       <main id="main">
-        <Hero
-          data={data.hero}
-          education={data.education}
-          location={data.contact?.location}
-          counts={{ experience: data.experience?.length || 0, training: data.training?.length || 0, skills: skillCount }}
-        />
+        <Hero data={data.hero} education={data.education} location={data.contact?.location} />
         <About data={data.about} />
+        <Focus data={data.focus ?? DEFAULT_FOCUS} />
         <Education data={data.education} />
         <Experience data={data.experience} />
         <Skills data={data.skills} />

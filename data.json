@@ -18,6 +18,23 @@
     "text": "<p>Halo, saya Vinola Refalina Hasibuan, seorang <strong>Fresh Graduate S1 Akuntansi</strong> dari Universitas Riau yang memiliki gairah mendalam di bidang <strong>Finance, Accounting, dan Tax</strong>.</p><p>Dengan bekal pengetahuan akademis yang kuat dan pengalaman praktis selama magang, saya terlatih dalam mengelola administrasi keuangan, rekonsiliasi data, serta menangani faktur pajak dengan tingkat akurasi yang tinggi.</p><p>Saya adalah individu yang teliti, analitis, dan cepat beradaptasi. Saya percaya bahwa pengelolaan data keuangan yang presisi adalah kunci dari pertumbuhan strategis sebuah perusahaan. Saya siap membawa kemampuan <em>problem-solving</em> dan dedikasi saya untuk memberikan dampak positif di tempat saya bekerja.</p>",
     "image": "/images/about.webp"
   },
+  "focus": [
+    {
+      "title": "Finance",
+      "iconName": "Wallet",
+      "description": "Administrasi keuangan, rekonsiliasi data, dan dukungan proses pembayaran vendor yang rapi dan tepat waktu."
+    },
+    {
+      "title": "Accounting",
+      "iconName": "BookOpen",
+      "description": "Penyusunan dan analisis laporan keuangan dengan ketelitian tinggi dan dokumentasi yang mudah ditelusuri."
+    },
+    {
+      "title": "Tax",
+      "iconName": "Receipt",
+      "description": "Pengelolaan faktur pajak, PPN, dan administrasi perpajakan digital melalui Coretax DJP."
+    }
+  ],
   "education": {
     "institution": "Universitas Riau",
     "degree": "S1 Akuntansi",
