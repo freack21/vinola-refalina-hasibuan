@@ -7,7 +7,7 @@ import multer from 'multer';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 
-dotenv.config();
+dotenv.config({ quiet: true });
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
